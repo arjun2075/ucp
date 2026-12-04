@@ -83,14 +83,14 @@
         "asserter": {"id": "agent-platform.example"},
         "kind": "recommendation",
         "effect": "proposal",
-        "basis": "provider_compensation",
+        "basis": "referral_compensation",
         "sponsor": {"id": "seller-b.example"}
       },
       "bindings": [
-        {"stage": "catalog", "subject_ref": "product:headphones-1", "statement_digest": "a3cc216593d91e74263792c898ad5deb5aaa30fadc90b1d915128fd6db69965f", "predecessor_binding_digest": null, "binding_digest": "78fa951d24c1886f7197f3332c2280b144d626164ba9384a1997e367e15a8044"},
-        {"stage": "offer", "subject_ref": "offer:headphones-1", "statement_digest": "a3cc216593d91e74263792c898ad5deb5aaa30fadc90b1d915128fd6db69965f", "predecessor_binding_digest": "78fa951d24c1886f7197f3332c2280b144d626164ba9384a1997e367e15a8044", "binding_digest": "53b51e60e853b4e21f954ca2b680ee9f209f7ab386d939acc879fe0414ee55e8"},
-        {"stage": "cart", "subject_ref": "cart_line_item:headphones-1", "statement_digest": "a3cc216593d91e74263792c898ad5deb5aaa30fadc90b1d915128fd6db69965f", "predecessor_binding_digest": "53b51e60e853b4e21f954ca2b680ee9f209f7ab386d939acc879fe0414ee55e8", "binding_digest": "d1ac6a6ebd7062d23a11391955fa69e5e97ee402f471dbcbe8da865590a1185d"},
-        {"stage": "checkout", "subject_ref": "checkout_line_item:headphones-1", "statement_digest": "a3cc216593d91e74263792c898ad5deb5aaa30fadc90b1d915128fd6db69965f", "predecessor_binding_digest": "d1ac6a6ebd7062d23a11391955fa69e5e97ee402f471dbcbe8da865590a1185d", "binding_digest": "025d438c875149c95733118f7247534b66988616934953c63fe80550d68b4139"}
+        {"stage": "catalog", "subject_ref": "product:headphones-1", "statement_digest": "114a235fb14c79c3c80a6d3c4f50d2b2436241ce8edaeac93f00cef0fe490d16", "predecessor_binding_digest": null, "binding_digest": "79b3782f3f7b2fca6b0facb5dca4205f36df1be98fbb74251b126daa1c3d6dab"},
+        {"stage": "offer", "subject_ref": "offer:headphones-1", "statement_digest": "114a235fb14c79c3c80a6d3c4f50d2b2436241ce8edaeac93f00cef0fe490d16", "predecessor_binding_digest": "79b3782f3f7b2fca6b0facb5dca4205f36df1be98fbb74251b126daa1c3d6dab", "binding_digest": "935eb9ee76e4dd5c734e4459d75cd318552b1b81b30a54ea31fee11aa2ed8e4e"},
+        {"stage": "cart", "subject_ref": "cart_line_item:headphones-1", "statement_digest": "114a235fb14c79c3c80a6d3c4f50d2b2436241ce8edaeac93f00cef0fe490d16", "predecessor_binding_digest": "935eb9ee76e4dd5c734e4459d75cd318552b1b81b30a54ea31fee11aa2ed8e4e", "binding_digest": "b73b9f5917115a183907b246aa43e37a05e0b7245875c3479129ba4a98f7409f"},
+        {"stage": "checkout", "subject_ref": "checkout_line_item:headphones-1", "statement_digest": "114a235fb14c79c3c80a6d3c4f50d2b2436241ce8edaeac93f00cef0fe490d16", "predecessor_binding_digest": "b73b9f5917115a183907b246aa43e37a05e0b7245875c3479129ba4a98f7409f", "binding_digest": "c3631adfa80ba257a7de3a8b2c58844f9afede5a77a34731fbb62fd403960948"}
       ]
     }
   ]

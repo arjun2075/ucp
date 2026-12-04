@@ -52,7 +52,7 @@ class ReferenceTraceTests(unittest.TestCase):
         self.assertEqual("seller-b.example", statement["sponsor"]["id"])
         self.assertEqual("recommendation", statement["kind"])
         self.assertEqual("proposal", statement["effect"])
-        self.assertEqual("provider_compensation", statement["basis"])
+        self.assertEqual("referral_compensation", statement["basis"])
         self.assertEqual(
             ["catalog", "offer", "cart", "checkout"],
             [binding["stage"] for binding in self.fifth_trace()["bindings"]],

@@ -37,7 +37,7 @@
           "enum": ["visibility", "ordering", "proposal", "commerce_state"]
         },
         "basis": {
-          "enum": ["platform_merchandising", "seller_merchandising", "paid_placement", "referral_compensation", "provider_compensation", "owned_or_affiliated", "other_commercial", "unspecified"]
+          "enum": ["platform_merchandising", "seller_merchandising", "paid_placement", "referral_compensation", "owned_or_affiliated", "other_commercial", "unspecified"]
         },
         "sponsor": {"$ref": "#/$defs/party"}
       },
