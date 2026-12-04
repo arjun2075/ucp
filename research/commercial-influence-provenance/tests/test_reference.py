@@ -21,8 +21,8 @@ class ReferenceTraceTests(unittest.TestCase):
             (ROOT / "fixtures" / "reference_traces.json").read_text()
         )["traces"]
 
-    def test_five_reference_traces_verify(self):
-        self.assertEqual(5, len(self.traces))
+    def test_six_reference_traces_verify(self):
+        self.assertEqual(6, len(self.traces))
         for trace in self.traces:
             reference.verify_trace(trace)
 
@@ -34,8 +34,67 @@ class ReferenceTraceTests(unittest.TestCase):
                 "seller-upsell",
                 "affiliated-substitution",
                 "agent-platform-compensated-proposal",
+                "agent-platform-referral-cart-to-checkout",
             },
             {trace["trace_id"] for trace in self.traces},
+        )
+
+    def referral_trace(self):
+        return next(
+            trace
+            for trace in self.traces
+            if trace["trace_id"] == "agent-platform-referral-cart-to-checkout"
+        )
+
+    def test_sixth_trace_statement_and_stages(self):
+        trace = self.referral_trace()
+        statement = trace["statement"]
+        self.assertEqual("agent-platform.example", statement["actor"]["id"])
+        self.assertEqual("agent-platform.example", statement["asserter"]["id"])
+        self.assertEqual("seller-b.example", statement["sponsor"]["id"])
+        self.assertEqual("recommendation", statement["kind"])
+        self.assertEqual("proposal", statement["effect"])
+        self.assertEqual("referral_compensation", statement["basis"])
+        self.assertEqual(
+            ["catalog", "cart", "checkout"],
+            [binding["stage"] for binding in trace["bindings"]],
+        )
+        self.assertNotIn(
+            "offer", [binding["stage"] for binding in trace["bindings"]]
+        )
+
+    def test_sixth_trace_cart_subject_records_cart_id(self):
+        cart_binding = self.referral_trace()["bindings"][1]
+        self.assertEqual("cart", cart_binding["stage"])
+        self.assertIn("cart-42", cart_binding["subject_ref"])
+
+    def test_missing_checkout_binding_classifies_unknown_not_none_asserted(self):
+        # Negative case for the referral scenario: the Checkout is created
+        # from cart_id, but the Checkout-stage binding is missing -- the
+        # Business does not return cart_id and the Platform did not carry
+        # the binding forward. The catalog -> cart chain itself is valid;
+        # what is missing is any binding for the Checkout line.
+        partial = copy.deepcopy(self.referral_trace())
+        partial["bindings"] = partial["bindings"][:2]
+        reference.verify_trace(partial)
+        self.assertEqual("cart", partial["bindings"][-1]["stage"])
+        # With no Checkout-stage binding carried forward, disclosure for
+        # the Checkout line cannot be declared complete, so an empty
+        # intervention list reads as unknown, never as none asserted.
+        classification = reference.classify_disclosure(
+            {"negotiated": True, "complete": False, "interventions": []}
+        )
+        self.assertEqual("unknown", classification)
+        self.assertNotEqual("none_asserted", classification)
+
+    def test_empty_list_is_none_asserted_only_with_complete_disclosure(self):
+        # Contrast for the negative case: the same empty list means
+        # "none asserted" only when complete disclosure is declared.
+        self.assertEqual(
+            "none_asserted",
+            reference.classify_disclosure(
+                {"negotiated": True, "complete": True, "interventions": []}
+            ),
         )
 
     def fifth_trace(self):

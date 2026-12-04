@@ -92,6 +92,24 @@
         {"stage": "cart", "subject_ref": "cart_line_item:headphones-1", "statement_digest": "114a235fb14c79c3c80a6d3c4f50d2b2436241ce8edaeac93f00cef0fe490d16", "predecessor_binding_digest": "935eb9ee76e4dd5c734e4459d75cd318552b1b81b30a54ea31fee11aa2ed8e4e", "binding_digest": "b73b9f5917115a183907b246aa43e37a05e0b7245875c3479129ba4a98f7409f"},
         {"stage": "checkout", "subject_ref": "checkout_line_item:headphones-1", "statement_digest": "114a235fb14c79c3c80a6d3c4f50d2b2436241ce8edaeac93f00cef0fe490d16", "predecessor_binding_digest": "b73b9f5917115a183907b246aa43e37a05e0b7245875c3479129ba4a98f7409f", "binding_digest": "c3631adfa80ba257a7de3a8b2c58844f9afede5a77a34731fbb62fd403960948"}
       ]
+    },
+    {
+      "capability": "io.github.arjun2075.shopping.commercial_influence",
+      "trace_id": "agent-platform-referral-cart-to-checkout",
+      "statement": {
+        "id": "ci_agent_platform_referral_1",
+        "actor": {"id": "agent-platform.example"},
+        "asserter": {"id": "agent-platform.example"},
+        "kind": "recommendation",
+        "effect": "proposal",
+        "basis": "referral_compensation",
+        "sponsor": {"id": "seller-b.example"}
+      },
+      "bindings": [
+        {"stage": "catalog", "subject_ref": "product:keyboard-1", "statement_digest": "d01d3d204e16de85c84811ba11a642bd021104c4f18e05266be477dbd7471ce5", "predecessor_binding_digest": null, "binding_digest": "b6eeaefe3e7e6af9b6c7b02038b08f32fa835116eee411d5fb9b200f1d4e9234"},
+        {"stage": "cart", "subject_ref": "cart:cart-42/line_item:keyboard-1", "statement_digest": "d01d3d204e16de85c84811ba11a642bd021104c4f18e05266be477dbd7471ce5", "predecessor_binding_digest": "b6eeaefe3e7e6af9b6c7b02038b08f32fa835116eee411d5fb9b200f1d4e9234", "binding_digest": "dca2af119af06c45a6a6fae8cd948e2f01d376fdc03d74e86b3f9e77e608eca5"},
+        {"stage": "checkout", "subject_ref": "checkout_line_item:keyboard-1", "statement_digest": "d01d3d204e16de85c84811ba11a642bd021104c4f18e05266be477dbd7471ce5", "predecessor_binding_digest": "dca2af119af06c45a6a6fae8cd948e2f01d376fdc03d74e86b3f9e77e608eca5", "binding_digest": "a3e2b8e0ab60b548de2cfd47752f88fb745c4a9c1abdd70fde0d9fd48a20ab43"}
+      ]
     }
   ]
 }

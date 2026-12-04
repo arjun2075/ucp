@@ -32,17 +32,19 @@ Checkout state does not make the Business the original actor or asserter. Any
 new attestation or trust decision is outside this harness and must not be inferred
 from successful projection.
 
-## Five reference traces
+## Six reference traces
 
 `fixtures/reference_traces.json` contains:
 
 1. paid placement affecting Catalog ordering;
 2. marketplace cross-sell affecting a purchase proposal;
 3. seller upsell affecting a purchase proposal;
-4. marketplace-affiliated substitution affecting commerce state; and
-5. agent-platform compensated proposal affecting a purchase proposal.
+4. marketplace-affiliated substitution affecting commerce state;
+5. agent-platform compensated proposal affecting a purchase proposal; and
+6. agent-platform seller-funded referral arrangement affecting a purchase proposal from Catalog to Cart to Checkout.
 
-Every trace covers Catalog → Offer → Cart → Checkout. `Offer` is an abstract
+The first five traces cover Catalog → Offer → Cart → Checkout; the sixth
+covers Catalog → Cart → Checkout, with no Offer stage. `Offer` is an abstract
 stage in this harness because Offer #738/#773 is not on the current UCP default
 branch. The harness therefore does not claim conformance to an unmerged schema.
 
