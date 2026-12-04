@@ -21,8 +21,8 @@ class ReferenceTraceTests(unittest.TestCase):
             (ROOT / "fixtures" / "reference_traces.json").read_text()
         )["traces"]
 
-    def test_four_reference_traces_verify(self):
-        self.assertEqual(4, len(self.traces))
+    def test_five_reference_traces_verify(self):
+        self.assertEqual(5, len(self.traces))
         for trace in self.traces:
             reference.verify_trace(trace)
 
@@ -33,9 +33,71 @@ class ReferenceTraceTests(unittest.TestCase):
                 "marketplace-cross-sell",
                 "seller-upsell",
                 "affiliated-substitution",
+                "agent-platform-compensated-proposal",
             },
             {trace["trace_id"] for trace in self.traces},
         )
+
+    def fifth_trace(self):
+        return next(
+            trace
+            for trace in self.traces
+            if trace["trace_id"] == "agent-platform-compensated-proposal"
+        )
+
+    def test_fifth_trace_statement_shape(self):
+        statement = self.fifth_trace()["statement"]
+        self.assertEqual("agent-platform.example", statement["actor"]["id"])
+        self.assertEqual("agent-platform.example", statement["asserter"]["id"])
+        self.assertEqual("seller-b.example", statement["sponsor"]["id"])
+        self.assertEqual("recommendation", statement["kind"])
+        self.assertEqual("proposal", statement["effect"])
+        self.assertEqual("provider_compensation", statement["basis"])
+        self.assertEqual(
+            ["catalog", "offer", "cart", "checkout"],
+            [binding["stage"] for binding in self.fifth_trace()["bindings"]],
+        )
+
+    def test_fifth_trace_sponsor_change_invalidates_bindings(self):
+        trace = copy.deepcopy(self.fifth_trace())
+        trace["statement"]["sponsor"] = {"id": "seller-c.example"}
+        with self.assertRaises(reference.IntegrityError):
+            reference.verify_trace(trace)
+
+    def test_fifth_trace_actor_change_invalidates_bindings(self):
+        trace = copy.deepcopy(self.fifth_trace())
+        trace["statement"]["actor"] = {"id": "marketplace.example"}
+        with self.assertRaises(reference.IntegrityError):
+            reference.verify_trace(trace)
+
+    def test_fifth_trace_asserter_change_invalidates_bindings(self):
+        trace = copy.deepcopy(self.fifth_trace())
+        trace["statement"]["asserter"] = {"id": "seller-b.example"}
+        with self.assertRaises(reference.IntegrityError):
+            reference.verify_trace(trace)
+
+    def test_fifth_trace_stale_predecessor_is_detected(self):
+        trace = copy.deepcopy(self.fifth_trace())
+        trace["bindings"][3]["predecessor_binding_digest"] = trace["bindings"][1][
+            "binding_digest"
+        ]
+        with self.assertRaises(reference.IntegrityError):
+            reference.verify_trace(trace)
+
+    def test_fifth_trace_projection_preserves_actor_and_asserter(self):
+        partial = copy.deepcopy(self.fifth_trace())
+        partial["bindings"] = partial["bindings"][:3]
+        projected = reference.append_projection(
+            partial, "checkout", "checkout_line_item:headphones-1"
+        )
+        self.assertEqual(partial["statement"], projected["statement"])
+        self.assertEqual(
+            "agent-platform.example", projected["statement"]["actor"]["id"]
+        )
+        self.assertEqual(
+            "agent-platform.example", projected["statement"]["asserter"]["id"]
+        )
+        reference.verify_trace(projected)
 
     def test_every_reference_trace_reaches_checkout(self):
         for trace in self.traces:

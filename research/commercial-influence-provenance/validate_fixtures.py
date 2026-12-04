@@ -18,8 +18,8 @@ def main() -> None:
     json.loads((ROOT / "schema" / "commercial_intervention_trace.schema.json").read_text())
     payload = json.loads((ROOT / "fixtures" / "reference_traces.json").read_text())
     traces = payload["traces"]
-    if len(traces) != 4:
-        raise SystemExit(f"expected 4 reference traces, found {len(traces)}")
+    if len(traces) != 5:
+        raise SystemExit(f"expected 5 reference traces, found {len(traces)}")
     for trace in traces:
         reference.verify_trace(trace)
     print(f"validated {len(traces)} reference traces and parsed schema")
