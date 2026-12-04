@@ -40,7 +40,7 @@ from successful projection.
 2. marketplace cross-sell affecting a purchase proposal;
 3. seller upsell affecting a purchase proposal;
 4. marketplace-affiliated substitution affecting commerce state; and
-5. agent-platform compensated proposal affecting a purchase proposal (draft, awaiting Arjun's edit).
+5. agent-platform compensated proposal affecting a purchase proposal.
 
 Every trace covers Catalog → Offer → Cart → Checkout. `Offer` is an abstract
 stage in this harness because Offer #738/#773 is not on the current UCP default
